@@ -3,6 +3,7 @@ import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import prettierConfig from 'eslint-config-prettier';
 
+
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
@@ -66,7 +67,9 @@ export default tseslint.config(
       '**/prisma/migrations/**',
       'eslint.config.mjs',
       'commitlint.config.js',
-      'tests/k6/**',
+      'tools/k6/**',
+      'tools/**/*.mjs',
+      'docs/legacy/**',
     ],
   },
 );
