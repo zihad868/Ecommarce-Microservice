@@ -1,13 +1,12 @@
 // @ts-check
 import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import prettierConfig from 'eslint-config-prettier';
+import prettier from 'eslint-config-prettier';
 
 
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
-  prettierConfig,
   {
     languageOptions: {
       parserOptions: {
@@ -36,6 +35,9 @@ export default tseslint.config(
       '@typescript-eslint/restrict-template-expressions': 'warn',
 
       // --- Errors that should stay as errors ---
+      'func-style': ['error', 'expression'],
+      'prefer-arrow-callback': 'error',
+      'no-console': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -72,4 +74,5 @@ export default tseslint.config(
       'docs/legacy/**',
     ],
   },
+  prettier,
 );
