@@ -15,7 +15,22 @@ foundations; their full domain workflows and persistence are not yet implemented
 
 ## Project structure
 
-![Project structure](docs/project-structure.svg)
+```mermaid
+flowchart TB
+    root["Ecommerce Microservices"]
+    root --> contracts["contracts/<br/>Protobuf APIs and event schemas"]
+    root --> edge["edge/<br/>API gateway and client BFFs"]
+    root --> services["services/<br/>Identity · Catalog · Order · Inventory<br/>Payment · Cart · Search · Notification · Media"]
+    root --> packages["packages/<br/>Shared TypeScript libraries"]
+    root --> platform["platform/<br/>Docker · Kubernetes · Terraform · Observability"]
+    root --> docs["docs/<br/>Architecture · API · ADRs · Runbooks"]
+    root --> tools["tools/<br/>Code generation · Tests · Load testing"]
+
+    classDef rootNode fill:#243b65,color:#fff,stroke:#243b65
+    classDef groupNode fill:#eef3fb,color:#172033,stroke:#9aacc8
+    class root rootNode
+    class contracts,edge,services,packages,platform,docs,tools groupNode
+```
 
 ## Getting started
 
